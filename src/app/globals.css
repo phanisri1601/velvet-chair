@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+   Velvet Chair design tokens
+   Palette: black / white / grayscale — matched to SCENT Lifestyle's
+   black-and-white editorial look (scentlifestyle.com).
+   Type: Playfair Display (display serif) + Poppins (sans, UI/body) — the
+   exact pairing SCENT uses in production, per its computed styles.
+
+   Token NAMES (aubergine-*, gold-*, ivory-*, charcoal-*) are kept from the
+   original brand-colour system so every component that already consumes
+   them repaints automatically — only the values below changed to
+   grayscale. "aubergine" now means "ink" (near-black, used for CTA
+   sections/buttons) and "gold" now means "graphite" (mid-grey accent,
+   used where a metallic accent used to sit) rather than literal hues.
+   ---------------------------------------------------------------------- */
+:root {
+  /* Paper / off-white */
+  --color-ivory-50: #fafaf9;
+  --color-ivory-100: #f1f1ef;
+  --color-ivory-200: #e4e4e1;
+
+  /* Ink / body text grays */
+  --color-charcoal-900: #0a0a0a;
+  --color-charcoal-800: #1a1a1a;
+  --color-charcoal-700: #333333;
+  --color-charcoal-500: #666666;
+  --color-charcoal-300: #a3a3a3;
+
+  /* "aubergine" ramp — now pure near-black, used for dark CTA sections */
+  --color-aubergine-950: #050505;
+  --color-aubergine-900: #121212;
+  --color-aubergine-800: #1f1f1f;
+  --color-aubergine-700: #2e2e2e;
+  --color-aubergine-600: #454545;
+  --color-aubergine-400: #8a8a8a;
+  --color-aubergine-200: #d6d6d6;
+  --color-aubergine-100: #ececec;
+
+  /* "gold" ramp — now a restrained graphite accent, no colour */
+  --color-gold-600: #4d4d4d;
+  --color-gold-500: #666666;
+  --color-gold-400: #8f8f8f;
+  --color-gold-100: #e8e8e8;
+
+  --color-background: var(--color-ivory-50);
+  --color-foreground: var(--color-charcoal-900);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 32px -16px rgba(0, 0, 0, 0.18);
+  --shadow-lift: 0 24px 48px -20px rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-ivory-50: var(--color-ivory-50);
+  --color-ivory-100: var(--color-ivory-100);
+  --color-ivory-200: var(--color-ivory-200);
+
+  --color-charcoal-900: var(--color-charcoal-900);
+  --color-charcoal-800: var(--color-charcoal-800);
+  --color-charcoal-700: var(--color-charcoal-700);
+  --color-charcoal-500: var(--color-charcoal-500);
+  --color-charcoal-300: var(--color-charcoal-300);
+
+  --color-aubergine-950: var(--color-aubergine-950);
+  --color-aubergine-900: var(--color-aubergine-900);
+  --color-aubergine-800: var(--color-aubergine-800);
+  --color-aubergine-700: var(--color-aubergine-700);
+  --color-aubergine-600: var(--color-aubergine-600);
+  --color-aubergine-400: var(--color-aubergine-400);
+  --color-aubergine-200: var(--color-aubergine-200);
+  --color-aubergine-100: var(--color-aubergine-100);
+
+  --color-gold-600: var(--color-gold-600);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-400: var(--color-gold-400);
+  --color-gold-100: var(--color-gold-100);
+
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+
+  --font-display: var(--font-playfair);
+  --font-sans: var(--font-poppins);
+
+  --container-8xl: 90rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* The brand is intentionally a single considered light/paper look;
+       we do not invert to a dark theme. */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: var(--color-charcoal-900);
+  color: var(--color-ivory-50);
+}
+
+/* Small tracked label used above headings ("HAIR" / "OUR EXPERIENCE" etc.) */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold-600);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Premium micro-interaction: a gentle zoom on any image inside a hovered
+   card, used across service/journal/journey cards for a considered feel. */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Focus states meet WCAG 2.2 visibility without a default browser outline mismatch */
+:focus-visible {
+  outline: 2px solid var(--color-charcoal-900);
+  outline-offset: 3px;
+}
+
+/* Hairline rule used to separate editorial sections */
+.hairline {
+  border-color: color-mix(in srgb, var(--color-charcoal-900) 12%, transparent);
+}
